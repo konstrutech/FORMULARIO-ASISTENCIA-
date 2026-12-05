@@ -107,6 +107,12 @@ select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .ticket dt{opacity:.7}.ticket dd{font-weight:700;word-break:break-word}
 .codebox{font:700 22px 'JetBrains Mono',monospace;letter-spacing:3px;text-align:center;background:rgba(255,255,255,.12);border-radius:12px;padding:10px;margin-top:12px}
 .note{font-size:12.5px;color:#4a7a82;margin-top:12px;line-height:1.45;background:var(--mint);padding:10px 12px;border-radius:12px}
+.okwrap{text-align:center;padding:18px 0 10px;animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+.okcircle{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));display:grid;place-items:center;box-shadow:0 18px 34px -14px var(--teal2);animation:ring 1.6s ease-out infinite}
+.okpath{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(20,184,166,.45)}100%{box-shadow:0 0 0 26px rgba(20,184,166,0)}}
+.okmsg{font-size:16px;max-width:420px;margin:6px auto 16px}
 .step{display:none}.step.active{display:block;animation:in .5s cubic-bezier(.2,.9,.3,1)}
 @keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 #confetti{position:fixed;inset:0;z-index:50;pointer-events:none}
@@ -279,14 +285,10 @@ $('#send').onclick=async()=>{
     toast('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.');return;
   }
   const first=r.nombre.split(' ')[0];
-  $('#done').innerHTML=`<h2>¡Asistencia registrada, ${esc(first)}! 🎉</h2>
-  <p class="lead">Recibimos tus datos. Tu certificado se enviará al correo indicado.</p>
-  <div class="ticket"><span class="stamp">ASISTIÓ</span>
-    <div class="k">KONSTRUTECH · CERTIFICADO DE PARTICIPACIÓN</div><h3>Revit + IA mediante MCP</h3>
-    <div class="k" style="color:#fff;opacity:.8">04 DIC 2026 · 8:00 PM (GMT-5) · ONLINE EN VIVO</div><div class="line"></div>
-    <dl><dt>Participante</dt><dd>${esc(r.nombre)}</dd><dt>${esc(r.tipo_doc)}</dt><dd>${esc(r.documento)}</dd><dt>Correo</dt><dd>${esc(r.email)}</dd></dl>
-    <div class="codebox">${code}</div></div>
-  <div class="note">📩 Revisa tu bandeja de entrada y la carpeta de spam. Si notas un error en tu nombre, escríbenos por WhatsApp antes de que se emita el certificado.</div>`;
+  $('#done').innerHTML=`<div class="okwrap"><div class="okcircle"><svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/><path d="M14 27l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="okpath"/></svg></div>
+  <h2>¡Asistencia registrada, ${esc(first)}! 🎉</h2>
+  <p class="lead okmsg">Te estaremos notificando en las próximas horas y enviando tu certificado a tu correo.</p>
+  <div class="note">📩 Revisa tu bandeja de entrada y la carpeta de spam.</div></div>`;
   document.querySelector('.nav').style.display='none';
   $('#form').classList.remove('active');$('#done').classList.add('active');
   $('#stepname').textContent='✅ Asistencia registrada';$('#barfill').style.width='100%';$('#conf').textContent='100%';
